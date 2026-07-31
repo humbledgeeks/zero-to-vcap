@@ -1,0 +1,302 @@
+{
+  "images/1a-ptr-records.jpg": {
+    "id": 2652,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/1a-ptr-records.jpg"
+  },
+  "images/1c-verify-reverse.jpg": {
+    "id": 2653,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/1c-verify-reverse.jpg"
+  },
+  "images/1c-verify-forward.jpg": {
+    "id": 2654,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/1c-verify-forward.jpg"
+  },
+  "images/2-svm-protocols.jpg": {
+    "id": 2655,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/2-svm-protocols-scaled.jpg"
+  },
+  "images/2a-nfs-datastore.jpg": {
+    "id": 2656,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/2a-nfs-datastore-scaled.jpg"
+  },
+  "images/2a-qtree-create.jpg": {
+    "id": 2657,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/2a-qtree-create-scaled.jpg"
+  },
+  "images/2b-export-policy.jpg": {
+    "id": 2658,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/2b-export-policy-scaled.jpg"
+  },
+  "images/2c-share-create.jpg": {
+    "id": 2659,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/2c-share-create-scaled.jpg"
+  },
+  "images/2d-share-show.jpg": {
+    "id": 2660,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/2d-share-show-scaled.jpg"
+  },
+  "images/3-cifs-create.jpg": {
+    "id": 2661,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/3-cifs-create-scaled.jpg"
+  },
+  "images/3-cifs-check.jpg": {
+    "id": 2662,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/3-cifs-check.jpg"
+  },
+  "images/3-setspn.jpg": {
+    "id": 2663,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/3-setspn.jpg"
+  },
+  "images/4-storage-vmotion.jpg": {
+    "id": 2664,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/4-storage-vmotion-scaled.jpg"
+  },
+  "images/4-vbs-check.jpg": {
+    "id": 2665,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/4-vbs-check-scaled.jpg"
+  },
+  "images/5-prereq-fail.jpg": {
+    "id": 2666,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/5-prereq-fail.jpg"
+  },
+  "images/5-nested-virt.jpg": {
+    "id": 2667,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/5-nested-virt.jpg"
+  },
+  "images/5-confirm-role.jpg": {
+    "id": 2668,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/5-confirm-role.jpg"
+  },
+  "images/5a-vswitch.jpg": {
+    "id": 2669,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/5a-vswitch.jpg"
+  },
+  "images/6-set-delegation.jpg": {
+    "id": 2670,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/6-set-delegation.jpg"
+  },
+  "images/6-verify-delegation.jpg": {
+    "id": 2671,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/6-verify-delegation.jpg"
+  },
+  "images/6-verify-trustedauth.jpg": {
+    "id": 2672,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/6-verify-trustedauth.jpg"
+  },
+  "images/6-smbdelegation-fail.jpg": {
+    "id": 2673,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/6-smbdelegation-fail.jpg"
+  },
+  "images/7-predns-fail.jpg": {
+    "id": 2674,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/7-predns-fail.jpg"
+  },
+  "images/7a-test-path-success.jpg": {
+    "id": 2675,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/7a-test-path-success.jpg"
+  },
+  "images/7b-write-test.jpg": {
+    "id": 2676,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/7b-write-test.jpg"
+  },
+  "images/8b-download.jpg": {
+    "id": 2677,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8b-download-scaled.jpg"
+  },
+  "images/8b-dependencies.jpg": {
+    "id": 2678,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8b-dependencies.jpg"
+  },
+  "images/8c-gui-fail.jpg": {
+    "id": 2679,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8c-gui-fail.jpg"
+  },
+  "images/8c-gui-fail2.jpg": {
+    "id": 2680,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8c-gui-fail2.jpg"
+  },
+  "images/8c-batch-running.jpg": {
+    "id": 2681,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8c-batch-running.jpg"
+  },
+  "images/8d-ready.jpg": {
+    "id": 2682,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8d-ready.jpg"
+  },
+  "images/8d-license.jpg": {
+    "id": 2683,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8d-license.jpg"
+  },
+  "images/8d-destination.jpg": {
+    "id": 2684,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8d-destination.jpg"
+  },
+  "images/8d-service-config.jpg": {
+    "id": 2685,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8d-service-config.jpg"
+  },
+  "images/8d-ssl-cert.jpg": {
+    "id": 2686,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8d-ssl-cert.jpg"
+  },
+  "images/8d-completing.jpg": {
+    "id": 2687,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8d-completing.jpg"
+  },
+  "images/8e-login.jpg": {
+    "id": 2688,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8e-login-scaled.jpg"
+  },
+  "images/8e-password-change.jpg": {
+    "id": 2689,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8e-password-change.jpg"
+  },
+  "images/8e-eula.jpg": {
+    "id": 2690,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/8e-eula-scaled.jpg"
+  },
+  "images/9-site-type.jpg": {
+    "id": 2691,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/9-site-type-scaled.jpg"
+  },
+  "images/9-source-site-details.jpg": {
+    "id": 2692,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/9-source-site-details-scaled.jpg"
+  },
+  "images/9-source-hypervisor.jpg": {
+    "id": 2693,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/9-source-hypervisor-scaled.jpg"
+  },
+  "images/9-source-storage.jpg": {
+    "id": 2694,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/9-source-storage-scaled.jpg"
+  },
+  "images/9-dest-site-details.jpg": {
+    "id": 2695,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/9-dest-site-details-scaled.jpg"
+  },
+  "images/9-dest-hypervisor.jpg": {
+    "id": 2696,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/9-dest-hypervisor-scaled.jpg"
+  },
+  "images/9-discovery.jpg": {
+    "id": 2697,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/9-discovery-scaled.jpg"
+  },
+  "images/10-new-rg-source-site.jpg": {
+    "id": 2698,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/10-new-rg-source-site-scaled.jpg"
+  },
+  "images/10a-rg-details.jpg": {
+    "id": 2699,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/10a-rg-details-scaled.jpg"
+  },
+  "images/10b-select-vms.jpg": {
+    "id": 2700,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/10b-select-vms-scaled.jpg"
+  },
+  "images/10c-qtree-mapping.jpg": {
+    "id": 2701,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/10c-qtree-mapping-scaled.jpg"
+  },
+  "images/10d-boot-order.jpg": {
+    "id": 2702,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/10d-boot-order-scaled.jpg"
+  },
+  "images/10-rg-created.jpg": {
+    "id": 2703,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/10-rg-created-scaled.jpg"
+  },
+  "images/11a-host-server-side.jpg": {
+    "id": 2704,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/11a-host-server-side-scaled.jpg"
+  },
+  "images/11b-shift-client-side.jpg": {
+    "id": 2705,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/11b-shift-client-side-scaled.jpg"
+  },
+  "images/11b-gpedit-credssp.jpg": {
+    "id": 2706,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/11b-gpedit-credssp-scaled.jpg"
+  },
+  "images/11c-credssp-session-ok.jpg": {
+    "id": 2707,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/11c-credssp-session-ok-scaled.jpg"
+  },
+  "images/11c-hyperv-a-record.jpg": {
+    "id": 2708,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/11c-hyperv-a-record.jpg"
+  },
+  "images/12-create-blueprint-menu.jpg": {
+    "id": 2709,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12-create-blueprint-menu-scaled.jpg"
+  },
+  "images/12a-plan-site-details.jpg": {
+    "id": 2710,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12a-plan-site-details-scaled.jpg"
+  },
+  "images/12b-select-resource-groups.jpg": {
+    "id": 2711,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12b-select-resource-groups-scaled.jpg"
+  },
+  "images/12c-execution-order.jpg": {
+    "id": 2712,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12c-execution-order-scaled.jpg"
+  },
+  "images/12d-set-vm-details.jpg": {
+    "id": 2713,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12d-set-vm-details-scaled.jpg"
+  },
+  "images/12e-schedule.jpg": {
+    "id": 2714,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12e-schedule-scaled.jpg"
+  },
+  "images/12e-preparevm-complete.jpg": {
+    "id": 2715,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12e-preparevm-complete-scaled.jpg"
+  },
+  "images/12e-compliance-checks.jpg": {
+    "id": 2716,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12e-compliance-checks-scaled.jpg"
+  },
+  "images/12f-migrate-menu.jpg": {
+    "id": 2717,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12f-migrate-menu-scaled.jpg"
+  },
+  "images/12f-migrate-confirm-poweroff.jpg": {
+    "id": 2718,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12f-migrate-confirm-poweroff-scaled.jpg"
+  },
+  "images/12f-migrate-steps-success.jpg": {
+    "id": 2719,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12f-migrate-steps-success-scaled.jpg"
+  },
+  "images/12f-source-poweredoff.jpg": {
+    "id": 2720,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12f-source-poweredoff-scaled.jpg"
+  },
+  "images/12f-vbs-guest-os.jpg": {
+    "id": 2721,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/12f-vbs-guest-os-scaled.jpg"
+  },
+  "images/13a-apipa.jpg": {
+    "id": 2722,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/13a-apipa-scaled.jpg"
+  },
+  "images/13a-ipconfig.jpg": {
+    "id": 2723,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/13a-ipconfig-scaled.jpg"
+  },
+  "images/13b-ping-fail-arp.jpg": {
+    "id": 2724,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/13b-ping-fail-arp-scaled.jpg"
+  },
+  "images/13c-vsm-vlan-trap.jpg": {
+    "id": 2725,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/13c-vsm-vlan-trap-scaled.jpg"
+  },
+  "images/13e-rdp-reachable.jpg": {
+    "id": 2726,
+    "url": "https://humbledgeeks.com/wp-content/uploads/2026/07/13e-rdp-reachable-scaled.jpg"
+  }
+}
