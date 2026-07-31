@@ -36,7 +36,7 @@ Allen **passed the VCAP-VCF Storage exam (3V0-23.25, "Advanced VMware Cloud Foun
 | 10 | `vvf-vcenter-upgrade/zero-to-vcap-vvf91-vcenter-upgrade.md` | How Easy Is It to Patch vCenter in VVF 9.1? I Applied a Critical Security Patch to Find Out | **2567** | **LIVE** | https://humbledgeeks.com/how-easy-is-it-to-patch-vcenter-in-vvf-91-i-applied-a-critical-security-patch-to-find-out/ |
 | 11 | `VCF-9.1-Lifecycle-Upgrades/draft/zero-to-vcap-vcf91-lifecycle-upgrades.md` | VCF 9.1 Lifecycle: One Control Plane, and the Real Work to Get There | **2595** | **LIVE** | https://humbledgeeks.com/vcf-91-lifecycle-one-control-plane-and-the-real-work-to-get-there/ |
 | 12 | `blog-posts/zero-to-vcap-broadcom-knight.md` | I Became a Broadcom Knight. Here's What It Really Took. | **2647** | **DRAFT** (NDA hold) | https://humbledgeeks.com/?p=2647 |
-| 13 | `netapp-shift/zero-to-vcap-netapp-shift-vmware-to-hyperv.md` | Five Minutes to Hyper-V: Migrating VMware VMs with the NetApp Shift Toolkit | **2727** | **DRAFT** | https://humbledgeeks.com/?p=2727 |
+| 13 | `netapp-shift/zero-to-vcap-netapp-shift-vmware-to-hyperv.md` | Five Minutes to Hyper-V: Migrating VMware VMs with the NetApp Shift Toolkit | **2727** | **LIVE** | https://humbledgeeks.com/five-minutes-to-hyper-v-migrating-vmware-vms-with-the-netapp-shift-toolkit/ |
 
 ### ✍️ HOUSE STYLE RULE — set by Allen 2026-07-30 (applies to ALL blog prose)
 
@@ -66,7 +66,10 @@ Post #13 is a WordPress **draft (ID 2727)**, brand new and unrelated to 2647. Th
 - **New build script** `netapp-shift/build_wp_draft.py` (flat layout: markdown and `images/` in the **same** directory, so refs are `images/<name>.jpg`; modeled on `vvf-vcenter-upgrade/build_wp_draft.py`, simpler than the Lifecycle post's subfolder layout). Cache: `netapp-shift/.wp-media-shift-map.json`.
 - **Committed** as `5883e5a` on `master` (79 files).
 - **⚠️ TAG GOTCHA CONFIRMED AS RECURRING.** Same failure as 2647: `publish.py` **ignores `--tags`** and keyword-matches its own list, producing **23 tags including VSP** on both the initial push and the re-push. Trimmed via REST to 8 (NetApp, Shift Toolkit, ONTAP, FlexClone, Hyper-V, Migration, Zero to VCAP, VMware). **Expect this on every future push and re-trim afterward.**
-- **⚠️ STILL TODO before PUBLISHING #2727:** (1) **set the featured image LAST** (currently 0); (2) eyeball the remaining screenshots; (3) the Broadcom Knight post (2647) is deliberately **not linked** since it is still an NDA-hold draft and `?p=2647` would 404 — add the link once 2647 publishes; (4) optional LinkedIn companion following the `blog-posts/*.linkedin.md` pattern.
+- **✅ PUBLISHED 2026-07-30.** Post 2727 is **LIVE** at https://humbledgeeks.com/five-minutes-to-hyper-v-migrating-vmware-vms-with-the-netapp-shift-toolkit/ — Allen published it himself, set the featured image (media **2734**) and took tags to 10. 73 images, 28 code blocks.
+- **LinkedIn companion written:** `netapp-shift/zero-to-vcap-netapp-shift-vmware-to-hyperv.linkedin.md`, carrying the real live URL and ready to post. **Note the location:** it sits next to the post in `netapp-shift/` rather than in `blog-posts/`, because this post's markdown lives in `netapp-shift/`. The convention is companion-next-to-post, not "everything in blog-posts/".
+- **⚠️ REMAINING on #2727:** (1) the Broadcom Knight post (2647) is deliberately **not linked** from this post, since it is still an NDA-hold draft and `?p=2647` would 404 — add the backlink once 2647 publishes; (2) only the five credential-entry screenshots were individually checked (all masked or empty); the other ~68 were not.
+- **⚠️ RE-PUBLISH WARNING now that 2727 is LIVE.** Any future re-run of `publish.py --post-id 2727` will reset `featured_media` to 0 and re-apply its own ~23 keyword-matched tags, **on a live post**. Re-set the featured image to **2734** and re-trim tags immediately after any re-push.
 
 ### Prior Work (Session 2026-07-21) — Broadcom Knight announcement post PUSHED to WP (#2647, DRAFT)
 
@@ -152,7 +155,7 @@ The PowerShell automation scripts and blog post draft for the FlexPod post live 
 
 - REST API base: `https://humbledgeeks.com/wp-json/wp/v2/`
 - Credentials: stored in `.env` (never commit — see `.env.example`)
-- Post IDs: FlexPod automation **1794** · VCAP Storage pass **2079** · FlexPod licensing **2125** · AD SSO **2199** · VKS/DOOM **2256** · VVF vCenter patch **2567** · VCF 9.1 Lifecycle **2595** (all live) · Broadcom Knight **2647** (**draft — NDA hold**) · NetApp Shift VMware→Hyper-V **2727** (**draft**)
+- Post IDs: FlexPod automation **1794** · VCAP Storage pass **2079** · FlexPod licensing **2125** · AD SSO **2199** · VKS/DOOM **2256** · VVF vCenter patch **2567** · VCF 9.1 Lifecycle **2595** · NetApp Shift VMware→Hyper-V **2727** (all live) · Broadcom Knight **2647** (**draft — NDA hold**)
 - **Publishing gotcha, CONFIRMED RECURRING (2026-07-21 and again 2026-07-30):** `publish.py` **ignores the `--tags` you pass** and keyword-matches its own list, applying ~16–23 tags including **VSP** on posts that have nothing to do with it. This fires on updates too, not just the first push. After **every** push or re-push, trim to 6–8 via REST (`POST /wp-json/wp/v2/posts/<id>` with `{"tags": [...]}`).
 - **Uploading images makes them publicly reachable immediately, even while the post is a draft.** Check any screenshot that could hold a credential *before* running a build script, not before publishing.
 - **Publishing gotcha learned 2026-07-21:** `publish.py` does **not** strip YAML front matter. A `---` block at the top of a `blog-posts/` text post lands in the post body as the opening paragraph *and* becomes the excerpt. Keep post metadata in an HTML comment instead (`publish.py` drops comments), or omit it as `zero-to-vcap-vcap-storage-pass.md` does.
