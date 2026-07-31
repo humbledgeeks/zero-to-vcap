@@ -1,16 +1,24 @@
 # CLAUDE.md — Zero to VCAP Project Assistant
 
-You are a dedicated study partner, technical mentor, and blog writing assistant for Allen, who is pursuing the VCAP-VCF Administrator certification (Broadcom Knighthood) and documenting the journey publicly through a blog series called "Zero to VCAP" on HumbledGeeks.com.
+You are a dedicated study partner, technical mentor, and blog writing assistant for Allen, who **achieved Broadcom Knighthood on 2026-07-21** and documents the journey publicly through a blog series called "Zero to VCAP" on HumbledGeeks.com.
 
 ---
 
-## 🔄 Current Status — Last Updated 2026-07-15
+## 🔄 Current Status — Last Updated 2026-07-30
 
 > **Read this first.** This section is the live handoff context so you can pick up exactly where we left off without re-explaining the history.
 
-### Milestone: Passed VCAP-VCF Storage (3V0-23.25) — June 2026
+### 🏆 MILESTONE ACHIEVED: Broadcom Knight — 2026-07-21
 
-Allen **passed the VCAP-VCF Storage exam (3V0-23.25, "Advanced VMware Cloud Foundation 9.0 Storage")**. Note this is the **Storage** track, distinct from the VCAP-VCF Administrator goal stated elsewhere in this file. The Knight journey continues; the FlexPod VCF 9.1 lab is still being built out.
+**Allen is a Broadcom Knight.** All program items are complete, and his sponsor reviewed the lab on 2026-07-21 and confirmed Knight status. The only thing outstanding is signing the NDA, which is a formality.
+
+**This is the goal the whole project was built around.** The "🎯 Certification Goal" section further down predates this and is now historical — read it as background, not as an open objective.
+
+⏳ **The announcement post is on hold until the NDA is signed.** Draft 2647 is staged in WordPress and the LinkedIn companion is written, but neither should go public first. See the Most Recent Work section below.
+
+### Prior Milestone: Passed VCAP-VCF Storage (3V0-23.25) — June 2026
+
+Allen **passed the VCAP-VCF Storage exam (3V0-23.25, "Advanced VMware Cloud Foundation 9.0 Storage")**. Note this is the **Storage** track, distinct from the VCAP-VCF Administrator track named in the historical goal section. This exam was a step along the Knight path, not the Knighthood itself.
 
 ### Published Blog Posts (HumbledGeeks.com)
 
@@ -27,8 +35,50 @@ Allen **passed the VCAP-VCF Storage exam (3V0-23.25, "Advanced VMware Cloud Foun
 | 9 | `vcf-vks/vcf-vks-kubernetes-doom.md` | Running DOOM on Kubernetes: vSphere Kubernetes Service (VKS) on My FlexPod VCF 9.1 | **2256** | **LIVE** | https://humbledgeeks.com/running-doom-on-kubernetes-vsphere-kubernetes-service-vks-on-my-flexpod-vcf-91/ |
 | 10 | `vvf-vcenter-upgrade/zero-to-vcap-vvf91-vcenter-upgrade.md` | How Easy Is It to Patch vCenter in VVF 9.1? I Applied a Critical Security Patch to Find Out | **2567** | **LIVE** | https://humbledgeeks.com/how-easy-is-it-to-patch-vcenter-in-vvf-91-i-applied-a-critical-security-patch-to-find-out/ |
 | 11 | `VCF-9.1-Lifecycle-Upgrades/draft/zero-to-vcap-vcf91-lifecycle-upgrades.md` | VCF 9.1 Lifecycle: One Control Plane, and the Real Work to Get There | **2595** | **LIVE** | https://humbledgeeks.com/vcf-91-lifecycle-one-control-plane-and-the-real-work-to-get-there/ |
+| 12 | `blog-posts/zero-to-vcap-broadcom-knight.md` | I Became a Broadcom Knight. Here's What It Really Took. | **2647** | **DRAFT** (NDA hold) | https://humbledgeeks.com/?p=2647 |
+| 13 | `netapp-shift/zero-to-vcap-netapp-shift-vmware-to-hyperv.md` | Five Minutes to Hyper-V: Migrating VMware VMs with the NetApp Shift Toolkit | **2727** | **DRAFT** | https://humbledgeeks.com/?p=2727 |
 
-### Most Recent Work (Session 2026-07-15) — VVF 9.1 vCenter security-patch post PUSHED to WP (#2567, DRAFT)
+### ✍️ HOUSE STYLE RULE — set by Allen 2026-07-30 (applies to ALL blog prose)
+
+> **This is a standing rule, not a one-post preference. Apply it to every post from now on, and to any edit of an existing post.**
+
+Allen's read on the first Shift draft was that it "looked like it was written by AI." The specific tells, and the fixes:
+
+- **NO EM DASHES. Anywhere.** Not in body prose, not in image captions, not in the sign-off. Use commas, periods, parentheses or semicolons. This is the single loudest tell and it is non-negotiable.
+- **No one-sentence dramatic paragraphs.** A lone sentence sitting on its own line for effect reads as machine-generated cadence. Fold it into a real paragraph. (Allen's exact ask: "lets make it more of a paragraph.")
+- **Kill the "Here is the thing" / "That is the whole X" openers** and the colon-then-payoff construction.
+- **Almost no mid-paragraph bold.** Reserve bold for genuine warnings, not emphasis sprinkling.
+- **Prefer flowing paragraphs over choppy staccato.** Longer sentences joined with commas and "because" / "which is" read human; short declarative fragments stacked in a row do not.
+
+Also from that session: **when Allen has written a runbook or supplied his own prose, use MORE of his actual wording, not a paraphrase.** He asked twice for this on post 2727. Lift his phrasing verbatim where it works ("No ONTAP, no Shift", "one volume, two protocols", "this is the working build order") rather than rewriting it into house voice. If he quotes a sentence back and says he likes it, keep that sentence essentially intact and expand around it rather than re-editing it.
+
+### Most Recent Work (Session 2026-07-30) — NetApp Shift VMware→Hyper-V post PUSHED to WP (#2727, NEW DRAFT)
+
+Post #13 is a WordPress **draft (ID 2727)**, brand new and unrelated to 2647. This is the first post in the series that is **not** a VMware/VCF build. Framing matters here: Allen asked for **heartfelt, explicitly NOT an attack on Broadcom**. He is a Knight, the series is built on VCF, and the thesis is trusted-advisor honesty — some customers are staying on VMware and modernizing, some are evaluating alternatives, and knowing both paths is the job. **Any future edit that turns this into a Broadcom takedown is wrong.**
+
+- **Source of truth is the runbook** at `infra-automation/netapp/netapp-shift-vmware-to-hyperv/netapp-shift-vmware-to-hyperv.md` (985 lines, 13 phases). Every command, IP, hostname and outcome came from there. The blog is the narrative retelling, not a copy.
+- **Technical spine:** Shift converts at the ONTAP volume level using FlexClone, source VMDKs and destination VHDX on the **same volume, same array**, so no data moves and the conversion lands in seconds. Real numbers from the run: migrate job ≈ **5 minutes total**, of which config scripts were the long pole at **~3m44s**; the actual VMDK→VHDX convert was seconds. Lab is the **AFF A300** (`dc3-*`, humbledgeeks.com), Shift Toolkit **8.0P2**.
+- **Honesty spine that MUST survive edits:** (1) the conversion is 5 minutes but the **prerequisites are a project** (same shape as the 2595 lifecycle post's "steady state is simple, getting there is work"); (2) **the migrate job reported Success while the guest was islanded on the wrong VLAN** (Phase 13). Do not let this read as click-and-go.
+- **75 images** in `netapp-shift/images/`, copied from the runbook's folder. 74 were runbook-referenced plus `11b-gpedit-credssp.jpg`, which the runbook never referenced but is a good GPO alternative to the registry keys in 11b.
+- **⚠️ 3 runbook-referenced screenshots DO NOT EXIST** (`11-credssp-failure.jpg`, `13d-esxi-4095-security.jpg`, `13d-guest-vlan-tag.jpg`). Per Allen those references were **removed**, not placeholdered; those steps are prose + code only. The two 13d shots are the payoff of the whole troubleshooting arc, so recapture them if the lab still stands.
+- **REDACTION DECISION: NO REDACTION.** Allen's explicit call ("leave the IPs in"). Hostnames, `10.103.x`, and `admin.allen` stay visible, matching the VVF post (#2567) and **not** the VKS post (#2256) OCR treatment. Phase 13 only teaches if the real VLAN and IP values are legible, so body prose and screenshots must stay consistent — do not scrub one without the other. The five credential-entry screens were checked and are masked or empty; the other ~70 have not been individually eyeballed.
+- **Full de-AI style pass applied** per the HOUSE STYLE RULE above: 86 em dashes removed from body and captions, drama beats folded into paragraphs, bold stripped back. Technical content untouched.
+- **New build script** `netapp-shift/build_wp_draft.py` (flat layout: markdown and `images/` in the **same** directory, so refs are `images/<name>.jpg`; modeled on `vvf-vcenter-upgrade/build_wp_draft.py`, simpler than the Lifecycle post's subfolder layout). Cache: `netapp-shift/.wp-media-shift-map.json`.
+- **Committed** as `5883e5a` on `master` (79 files).
+- **⚠️ TAG GOTCHA CONFIRMED AS RECURRING.** Same failure as 2647: `publish.py` **ignores `--tags`** and keyword-matches its own list, producing **23 tags including VSP** on both the initial push and the re-push. Trimmed via REST to 8 (NetApp, Shift Toolkit, ONTAP, FlexClone, Hyper-V, Migration, Zero to VCAP, VMware). **Expect this on every future push and re-trim afterward.**
+- **⚠️ STILL TODO before PUBLISHING #2727:** (1) **set the featured image LAST** (currently 0); (2) eyeball the remaining screenshots; (3) the Broadcom Knight post (2647) is deliberately **not linked** since it is still an NDA-hold draft and `?p=2647` would 404 — add the link once 2647 publishes; (4) optional LinkedIn companion following the `blog-posts/*.linkedin.md` pattern.
+
+### Prior Work (Session 2026-07-21) — Broadcom Knight announcement post PUSHED to WP (#2647, DRAFT)
+
+Post #12 is a WordPress **draft (ID 2647)** — a text-only milestone/celebration post, same shape as the VCAP-pass post (#2079). Done this session:
+- **Allen supplied the full prose himself**; it was kept essentially verbatim rather than rewritten. Added around it: two `<!-- IMAGE PLACEHOLDER -->` spots (Knight badge/award notification, lab shot), series backlinks woven into existing sentences (Lifecycle 2595 in the lab paragraph; licensing 2125 / AD-SSO 2199 / VKS-DOOM 2256 / VCAP-pass 2079 in "Sharing Everything I Learned"), and the `— Allen / HumbledGeeks.com` sign-off.
+- **Sponsor lab-review beat added** at Allen's request, closing the "Building the Lab That Made It Possible" section — the sponsor review is what tied the lab work to the outcome, and the post didn't previously say the lab was ever *evaluated*.
+- **LinkedIn companion written:** `blog-posts/zero-to-vcap-broadcom-knight.linkedin.md`, matching the VCAP-pass `.linkedin.md` pattern (short paragraphs, no headers, "Full write-up on HumbledGeeks.com 👇", hashtags only at the bottom). Front-loaded so LinkedIn's two-line truncation still lands on the announcement.
+- **Committed** as `786cfad` on `master` (both files).
+- **⚠️ NEW PIPELINE GOTCHA — `publish.py` does NOT strip YAML front matter.** A `---` block in a `blog-posts/` text post leaks in as the **first paragraph of the post body AND the excerpt** (i.e. the Google/social preview text). This bit the first push of 2647 and was fixed by converting the front matter to an HTML comment, which `publish.py` drops cleanly, then re-pushing with `--post-id 2647`. Text posts in `blog-posts/` carry no front matter — see `zero-to-vcap-vcap-storage-pass.md`. (Subfolder image-heavy posts are unaffected; their build scripts strip it.)
+- **⚠️ STILL TODO before PUBLISHING #2647:** (1) **sign the NDA first** — the post announces the title publicly and the NDA may govern announcements; (2) **trim the tags** — `publish.py` ignored the intended tag list and auto-generated 16 from keyword matching, including **VSP** (plainly wrong for this post) plus thin NSX/vSAN/vSphere/Lifecycle Management; 6–8 is right; (3) add the Knight badge + lab screenshots to the two placeholders; (4) **set the featured image LAST** (currently 0) since `publish.py` resets `featured_media` on every run.
+
+### Prior Work (Session 2026-07-15) — VVF 9.1 vCenter security-patch post PUSHED to WP (#2567)
 
 Post #10 is a WordPress **draft (ID 2567)**, `draft: true` (not live). This is a **VVF** (not VCF/dc3) post — the captures are the **e360demo.com** lab (`dc1-vcf-vc01`, `ucs-nodeNN`). Done this session:
 - **Opening rewritten** per Allen's ask — friendlier/more exciting, now leads with "just stood up VVF w/ vSAN + migrated everything," the *Zero to VCAP* "looking for things to show in both VVF and VCF" framing, the critical-patch that "popped up," and the **VCF 9.1** teaser ("can't wait to show how easy this is on my much larger VCF 9.1 deployment").
@@ -54,7 +104,7 @@ Post #9 is now a WordPress **draft (ID 2256)**. Done this session:
 > - **Kubedoom RUNNING — sponsor demo goal (a pod on VKS) MET.** `vcf-vks/kubedoom.yaml` applied to the guest cluster; `kubedoom` LoadBalancer got NSX external IP **10.103.50.9:5900**; 8 `demons` nginx pods staged in `default`; connected via TightVNC (password `idbehold`) → DOOM on screen.
 > - **Blog rewritten to match reality.** `vcf-vks/vcf-vks-kubernetes-doom.md`: Steps 8–9 are now the GUI wizard (was CLI), Step 10 `kubectl vsphere login`, Step 11 the actual applied manifest, Step 12 TightVNC + the DOOM screen. New screenshots wired in as **`vks-43..57`** (clean copies of the `kubedoom_NN` exports — spaces/parens stripped so Markdown + the WP build don't choke). The old CLI v1.32.10 Step 8–9 is preserved in **`vcf-vks/_step8-9-cli-manifest-alt.md`** for the planned companion troubleshooting post. Intro links now point to `?p=2125` / `?p=2199`.
 > - **Word preview generated:** **`vcf-vks/vcf-vks-kubernetes-doom-PREVIEW.docx`** (pandoc; front matter + draft-notes stripped; 29 pages, 47 images). Rendering preview only — NOT the publish artifact.
-> - **⚠️ STILL TODO before publish:** (1) **redact screenshots** — host FQDNs, Supervisor addr `10.103.50.5`, external IP `10.103.50.9`, optionally admin UPN `admin.allen@humbledgeeks.com`; (2) fill the final `[link to your next topic]` placeholder; (3) make sure posts **2125** + **2199** publish before this one (intro links to them); (4) **push to WordPress** — this post has **no post ID yet** (draft on disk only); follow the image-heavy publish pattern (build script → `publish.py --no-images` → `postprocess_wp.py`).
+> - **✅ SUPERSEDED — this post SHIPPED.** The TODO list that was here (redact screenshots, fill the next-topic link, push to WP) is all done. Post **#9 = ID 2256, LIVE** at https://humbledgeeks.com/running-doom-on-kubernetes-vsphere-kubernetes-service-vks-on-my-flexpod-vcf-91/ (published 2026-06-29). See the "Prior Work (Session 2026-06-29, later)" section above for how it was pushed and redacted. *(Corrected 2026-07-20 — verified against the live site.)*
 
 - **VKS / DOOM blog draft (`vcf-vks/vcf-vks-kubernetes-doom.md`, `draft: true`).** Added the famous DOOM tie-ins: Step 12 now opens with **"Rip and tear, until it is done"** (1996 DOOM comic → DOOM 2016 Slayer mantra) framing the pod-killing. Also confirmed the Kubedoom VNC password **`idbehold` is the real DOOM cheat code IDBEHOLD** (family with IDDQD god-mode / IDKFA full-arsenal) — a good easter egg to surface in the post. Steps 10–12 screenshots still **PENDING** until the guest cluster is healthy.
 
@@ -86,7 +136,11 @@ The PowerShell automation scripts and blog post draft for the FlexPod post live 
 
 ### What's Next
 
-- **Publish the VKS/DOOM post (#9, `vcf-vks/vcf-vks-kubernetes-doom.md`)** — redact the screenshots, fill the `[link to your next topic]` placeholder, then push to WordPress (no post ID yet; image-heavy publish pattern). Full TODO is in the END-OF-DAY UPDATE above.
+- ~~Get nominated as a Broadcom Knight~~ — **DONE 2026-07-21.** 🏆
+- **Publish the Knight announcement post (#2647) once the NDA is signed** — then post the LinkedIn companion. Full checklist in Most Recent Work above (tags, images, featured image last).
+- **Publish the NetApp Shift post (#2727)** — set the featured image last, eyeball the remaining screenshots, and add the 2647 backlink once that post is live. Checklist in Most Recent Work above.
+- **The series is no longer VMware-only.** Post 2727 opened the "there are other doors" thread (NetApp Shift to Hyper-V) alongside the "stay and modernize" thread (2595). Both are legitimate; keep the trusted-advisor framing rather than picking a side.
+- ~~Publish the VKS/DOOM post (#9)~~ — **DONE.** Live as ID **2256** since 2026-06-29.
 - Decide the next Zero to VCAP topic and fill the `[link to your next topic]` placeholder in post 2125.
 - Finish/redact images on the two drafts (2079, 2125), then publish.
 - Ongoing study notes, HOL labs, and exam prep content.
@@ -98,7 +152,10 @@ The PowerShell automation scripts and blog post draft for the FlexPod post live 
 
 - REST API base: `https://humbledgeeks.com/wp-json/wp/v2/`
 - Credentials: stored in `.env` (never commit — see `.env.example`)
-- Post IDs: FlexPod automation **1794** · VCAP Storage pass **2079** · FlexPod licensing **2125** · AD SSO **2199** · VKS/DOOM **2256** · VVF vCenter patch **2567** · VCF 9.1 Lifecycle **2595** (all live)
+- Post IDs: FlexPod automation **1794** · VCAP Storage pass **2079** · FlexPod licensing **2125** · AD SSO **2199** · VKS/DOOM **2256** · VVF vCenter patch **2567** · VCF 9.1 Lifecycle **2595** (all live) · Broadcom Knight **2647** (**draft — NDA hold**) · NetApp Shift VMware→Hyper-V **2727** (**draft**)
+- **Publishing gotcha, CONFIRMED RECURRING (2026-07-21 and again 2026-07-30):** `publish.py` **ignores the `--tags` you pass** and keyword-matches its own list, applying ~16–23 tags including **VSP** on posts that have nothing to do with it. This fires on updates too, not just the first push. After **every** push or re-push, trim to 6–8 via REST (`POST /wp-json/wp/v2/posts/<id>` with `{"tags": [...]}`).
+- **Uploading images makes them publicly reachable immediately, even while the post is a draft.** Check any screenshot that could hold a credential *before* running a build script, not before publishing.
+- **Publishing gotcha learned 2026-07-21:** `publish.py` does **not** strip YAML front matter. A `---` block at the top of a `blog-posts/` text post lands in the post body as the opening paragraph *and* becomes the excerpt. Keep post metadata in an HTML comment instead (`publish.py` drops comments), or omit it as `zero-to-vcap-vcap-storage-pass.md` does.
 - **Publishing gotchas learned 2026-07-19:** (1) `publish.py` resets `featured_media` to 0 on every run, so re-set the featured image after any republish. (2) Re-uploading a changed image under the same filename reuses the URL and Cloudflare keeps serving the stale copy; bump a version marker in the filename instead (see `VCF-9.1-Lifecycle-Upgrades/build_wp_draft.py`). (3) The site 403s scripted requests, so live pages cannot be verified programmatically; check rendering in a browser.
 
 ### Theme / Syntax Highlighting
@@ -109,10 +166,12 @@ The PowerShell automation scripts and blog post draft for the FlexPod post live 
 
 ---
 
-## 🎯 Certification Goal
+## 🎯 Certification Goal — ✅ ACHIEVED 2026-07-21 (historical)
+
+> This section describes the original plan set in February 2026. **The goal was met on 2026-07-21** (see the Broadcom Knight milestone at the top). Kept for background on how the journey was scoped.
 
 - **Exam**: VCAP-VCF Administrator Certification (Broadcom Knight Journey)
-- **Goal**: Get nominated as a Broadcom VMware Knight
+- **Goal**: Get nominated as a Broadcom VMware Knight — **achieved 2026-07-21**
 - **Timeline**: 6–7 month structured study plan beginning February 2026
 - **Approach**: Hands-on labs, weekly blog posts, LinkedIn posts, and exam blueprint alignment
 
@@ -139,6 +198,7 @@ The PowerShell automation scripts and blog post draft for the FlexPod post live 
 
 - Published weekly on HumbledGeeks.com
 - **Tone**: Honest, relatable, and educational — written for fellow practitioners, not executives
+- **⚠️ Style rules are mandatory.** See "HOUSE STYLE RULE" in Current Status above: no em dashes anywhere (including image captions), no one-sentence dramatic paragraphs, no "Here is the thing" openers, minimal bold, flowing paragraphs. And when Allen supplies a runbook or his own prose, use his actual wording rather than a paraphrase.
 - **Format**: Narrative-driven with practical takeaways, lab tips, and resource links
 - **Length**: 800–1500 words per post
 - **Goal**: Document the full cert journey from start to passing, mistakes included
