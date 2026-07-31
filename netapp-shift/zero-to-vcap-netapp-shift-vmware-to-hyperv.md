@@ -26,6 +26,15 @@ GROUND-TRUTH NOTES (read before editing):
 - HONESTY SPINE, must survive edits: the conversion is ~5 minutes, the PREREQUISITES
   are a project. And the migrate job reported Success while the guest was islanded
   (Phase 13). Do not let this read as a click-and-go miracle.
+- CONTENT BAN, set by Allen 2026-07-30: NO mention of BitLocker, VBS / Virtualization
+  Based Security, or vTPM/TPM anywhere in this post. The runbook covers all three at
+  length (Phase 4, 10b, 12d and the 12f "VBS outcome" note) and an earlier draft of
+  this post had a whole "VBS confession" section. It was ALL removed at Allen's
+  request. Do not reintroduce it when syncing against the runbook. "Secure Boot" was
+  dropped alongside it for consistency, so the Gen selector is described purely as
+  Gen 1 BIOS / Gen 2 UEFI. Two screenshots went unused as a result:
+  4-vbs-check.jpg and 12f-vbs-guest-os.jpg (still on disk, still in the WP media
+  library from the first push, no longer referenced).
 - 3 SCREENSHOTS the runbook references DO NOT EXIST in the source images/ folder
   (11-credssp-failure.jpg, 13d-esxi-4095-security.jpg, 13d-guest-vlan-tag.jpg).
   Those references were REMOVED per Allen; those steps are prose + code only. Do not
@@ -259,13 +268,9 @@ Two things have to be true before you open the Shift UI. The VM's disks have to 
 2. Storage vMotion the test VM onto `nfs_ds04` so its VMDKs and the qtree share one volume.
 3. Confirm VMware Tools is running in the guest. Shift uses it during prepareVM.
 
-On test VM selection, take my advice rather than my example. Use a plain Windows Server guest with no Virtualization Based Security, no BitLocker and no vTPM for your first run. A VBS guest carries a vTPM whose sealed state does not survive a cross-hypervisor conversion, which can send the converted VM straight into BitLocker recovery. Prove the mechanism clean first, then go test the hard cases deliberately.
-
-I did not follow my own advice here, and I get into that honestly in Phase 12f.
+On test VM selection, keep the first one boring. A plain Windows Server guest with a straightforward disk layout gives you the cleanest possible read on whether the mechanism itself works, because nothing else is riding along to muddy the result. Prove the pipeline on that, then go test the complicated cases deliberately and one variable at a time.
 
 ![Storage vMotion of the test VM onto nfs_ds04 so its VMDKs and the netapp_shift qtree share one ONTAP volume, the precondition for the copy-less clone.](images/4-storage-vmotion.jpg)
-
-![The vSphere Guest OS line reading "Virtualization Based Security, Enable." For a first clean run, pick a guest without it.](images/4-vbs-check.jpg)
 
 ---
 
@@ -541,9 +546,7 @@ Name it `Migration-PHASE0`, for the wave. Associated Site and vCenter are read-o
 
 Select datastore `nfs_ds04`, since only VMs on the chosen ONTAP datastore appear, then move the test VM to Selected VMs.
 
-Two checks before you pick, both of which cost a full rebuild if you miss them. The first is discovery freshness, because this list is only as current as the last source discovery. If you Storage vMotioned the VM onto `nfs_ds04` recently and did not re-discover, the VM will not appear and you will pick the wrong one. Re-discover first under Discover, using the three dots on the source site, then Discover Site.
-
-The second is VBS. Open the VM in vSphere and read the Summary Guest OS line. If it reads "Virtualization Based Security, Enable," stop. That guest carries a vTPM and Secure Boot, the vTPM sealed state does not survive conversion, and that risks BitLocker recovery on first boot while adding Secure Boot and Gen2 firmware as extra variables on a run that should have none.
+One check before you pick, and it costs a full rebuild if you miss it. Discovery freshness. This list is only as current as the last source discovery, so if you Storage vMotioned the VM onto `nfs_ds04` recently and did not re-discover, the VM will not appear and you will pick the wrong one. Re-discover first under Discover, using the three dots on the source site, then Discover Site.
 
 ![Selecting the test VM from the nfs_ds04 datastore. Only VMs on the chosen ONTAP datastore appear, and the list is only as fresh as the last discovery.](images/10b-select-vms.jpg)
 
@@ -678,7 +681,7 @@ Leave execution order at the default 3. On the Network Mapping Target tab, map t
 
 Service Account needs a Windows account with local admin on the guest and an existing profile. IP Config set to Retain IP reapplies the source static IP after conversion. The per-VM row carries Power On, Boot Order, Remove VMware Tools, and the Gen selector.
 
-Read the Gen selector carefully before you pick. Gen 1 is BIOS and Gen 2 is UEFI with Secure Boot, and the generation has to match the source VM's firmware. A BIOS source created as Gen 2, or a UEFI source created as Gen 1, will not boot. For a VBS or Secure Boot source this is Gen 2, and the vTPM state does not survive the conversion, so a BitLocker-bound guest can land in recovery on first boot.
+Read the Gen selector carefully before you pick. Gen 1 is BIOS and Gen 2 is UEFI, and the generation has to match the source VM's firmware. A BIOS source created as Gen 2, or a UEFI source created as Gen 1, will not boot. Check the source VM's firmware in vSphere before you touch this field rather than guessing from the guest OS version.
 
 ![Per-VM details: service account, IP handling, and the Gen selector. Gen must match the source firmware or the VM will not boot.](images/12d-set-vm-details.jpg)
 
@@ -715,18 +718,6 @@ That is the whole claim, and it held up. About five minutes start to finish, wit
 Cutover confirmed on both sides. The source shows Powered Off in vSphere on `nfs_ds04`, and the same VM shows Running in Hyper-V Manager.
 
 ![vSphere confirming the source VM is powered off after cutover, while the same VM now runs on Hyper-V.](images/12f-source-poweredoff.jpg)
-
-### The VBS confession
-
-Remember Phase 4, where I told you to use a plain guest with no VBS?
-
-My test VM was `dc3-jmp-box02`, a VBS-enabled Windows Server 2022 guest whose vSphere Summary Guest OS line reads "Virtualization Based Security, Enable." I migrated it knowingly, against my own written advice, because I wanted to know what happened.
-
-The documented risk is BitLocker recovery on first boot from lost vTPM state. On this run that did not happen. The guest booted straight to the Windows desktop.
-
-I want to be clear about how to read that, though. Treat it as one data point and not a guarantee. The vTPM sealed state genuinely does not survive the conversion, and a guest whose volumes are actually BitLocker-bound to that vTPM can absolutely still land in recovery. My VM got away with it and yours might not. For a clean first proof of the mechanism, a plain non-VBS guest is still the better choice.
-
-![The source VM's VBS-enabled guest OS, migrated knowingly. On this run it booted clean under Hyper-V, which is a data point rather than a guarantee.](images/12f-vbs-guest-os.jpg)
 
 Two more things before you call it done. Post-migration, non-OS disks come up offline by default, so inside the guest run `Set-StorageSetting -NewDiskPolicy OnlineAll`. And note the Test Migrate action in the same menu, which runs the whole flow into an isolated bubble without powering off the source. That is the right dry run when you want to prove the pipeline before committing a real cutover.
 
@@ -827,7 +818,7 @@ Every item here is something that, when missing, produces a failure that looks l
 - [CredSSP and WinRM](https://learn.microsoft.com/en-us/windows/win32/winrm/multi-hop-support) on both hosts for the Blueprint's remoting session. Separate from the SMB delegation, and required before prepareVM will run.
 - Virtual switch type External. Nested virt and port group security if the Hyper-V host is a VM on ESXi.
 - Guest VLAN set on the VM's own vNIC, not the switch's management-OS VLAN box. On a nested host the ESXi port group behind the uplink must actually carry that VLAN and have Promiscuous Mode, Forged Transmits and MAC Address Changes on Accept.
-- Blueprint Gen matches the source firmware. Gen 1 BIOS, Gen 2 UEFI/Secure Boot.
+- Blueprint Gen matches the source firmware. Gen 1 BIOS, Gen 2 UEFI.
 - Both validation gates pass before installing Shift.
 - Install via the batch installer, not the GUI.
 - Shift host reachability confirmed to vCenter (443), ONTAP (443), Hyper-V WinRM (5985) and AD (389) before install.
@@ -840,7 +831,7 @@ So is it five minutes? Yes, genuinely. The conversion is real, the FlexClone mec
 
 But here is what I would say in the room, and it is not a pitch. The five minutes is the last five minutes. Everything ahead of it, meaning DNS, the domain join, the qtree, the CA share, two flavors of delegation, the virtual switch and the VLAN, is where the work lives. That is not a knock on Shift. It is Hyper-V over SMB3 being a real thing with real requirements. Budget days for the first environment, and know that the second one goes much faster because you have already learned it.
 
-Do the first one on a plain guest with no VBS, no vTPM and no BitLocker, so you prove the mechanism with zero extra variables. I did the opposite and got lucky, and getting lucky is not a methodology.
+Do the first one on a boring guest, so you are proving the mechanism with nothing else riding along to confuse the result. Save the complicated workloads for after you trust the pipeline.
 
 Remember too that "Success" is not the finish line. My migration job was green end to end while the VM was islanded on the wrong VLAN. Add "guest pings its gateway and answers on the network" to your definition of done, because the tool's definition and yours are not the same thing. And use Test Migrate, which runs the whole pipeline into an isolated bubble without touching the source. There is no reason your first attempt has to be a real cutover.
 
@@ -911,6 +902,12 @@ Allen / HumbledGeeks.com
 - IMAGE COUNT: 75 in netapp-shift/images/ (74 referenced by the runbook + the gpedit
   bonus). All copied from
   infra-automation/netapp/netapp-shift-vmware-to-hyperv/images/.
+  73 are now referenced by the post: 4-vbs-check.jpg and 12f-vbs-guest-os.jpg were
+  dropped by the BitLocker/VBS/TPM content ban above. Their cache entries were removed
+  from .wp-media-shift-map.json, but the two media items still exist in the WordPress
+  library from the first push and are still publicly reachable. Delete them there if
+  the VBS material is never coming back; keep them if a future companion post on the
+  harder guest types will want them.
 
 - REDACTION DECISION: DECIDED, NO REDACTION. Allen's call. Names and IPs stay VISIBLE
   (humbledgeeks.com, dc3-* FQDNs, 10.103.x, admin.allen), same as the VVF post (#2567)
