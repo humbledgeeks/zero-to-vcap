@@ -904,10 +904,10 @@ Allen / HumbledGeeks.com
   infra-automation/netapp/netapp-shift-vmware-to-hyperv/images/.
   73 are now referenced by the post: 4-vbs-check.jpg and 12f-vbs-guest-os.jpg were
   dropped by the BitLocker/VBS/TPM content ban above. Their cache entries were removed
-  from .wp-media-shift-map.json, but the two media items still exist in the WordPress
-  library from the first push and are still publicly reachable. Delete them there if
-  the VBS material is never coming back; keep them if a future companion post on the
-  harder guest types will want them.
+  from .wp-media-shift-map.json, and the two WP media items (IDs 2665 and 2721) were
+  DELETED from the library on 2026-07-30 with force=true, so those URLs now 404. The
+  local files remain in netapp-shift/images/ and in the runbook repo, so a future
+  companion post on the harder guest types can re-upload them under new media IDs.
 
 - REDACTION DECISION: DECIDED, NO REDACTION. Allen's call. Names and IPs stay VISIBLE
   (humbledgeeks.com, dc3-* FQDNs, 10.103.x, admin.allen), same as the VVF post (#2567)
